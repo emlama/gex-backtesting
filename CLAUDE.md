@@ -19,8 +19,7 @@ gex-backtesting/
 ├── CLAUDE.md              # This file
 ├── README.md              # GitHub landing page
 ├── pyproject.toml         # uv/pip project config (Python >=3.10)
-├── download_data.sh       # Download 513-day dataset (2.3 GB) from data server
-├── setup_data.sh          # Symlink parquets from Hermes repo instead
+├── setup_data.sh          # Symlink your own parquets into data/
 ├── .gitignore
 ├── data/                  # Trade parquets (NOT in git)
 │   └── trades_YYYY-MM-DD.parquet
@@ -50,10 +49,7 @@ gex-backtesting/
 uv venv && source .venv/bin/activate
 uv pip install -e ".[jupyter]"
 
-# 2. Download data (513 days, 2.3 GB)
-./download_data.sh
-
-# Or symlink from Hermes repo
+# 2. Add your own data (not included; see README), or symlink it into data/
 ./setup_data.sh /path/to/parquets
 
 # 3. Run notebooks

@@ -1,11 +1,11 @@
 # GEX Backtesting Toolkit
 
-SPX 0DTE Gamma Exposure (GEX) analysis toolkit with 513 days of enriched options trade data.
+SPX 0DTE Gamma Exposure (GEX) analysis toolkit for enriched options trade data. Bring your own data; none is included.
 
-## What's Included
+## Overview
 
-### Dataset (2.3 GB)
-- **513 daily parquet files** of SPX 0DTE option trades (2024-01-02 through 2026-02-19)
+### Expected data (not included)
+- Daily parquet files of SPX 0DTE option trades. The original study used 513 days (2024-01-02 through 2026-02-19)
 - Source: Polygon.io flat files, enriched with quote-matched trade side classification
 - ~400K-900K trades per day with bid/ask/side labeling
 
@@ -61,18 +61,16 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[jupyter]"
 ```
 
-### 2. Download data
+### 2. Add your own data
+
+The dataset is not distributed with this repo. To run the notebooks, get SPX options trades and quotes through your own market data subscription (the original files were built from Polygon.io, now Massive, flat files), and check that your plan covers your use.
+
+Create one file per trading day, named `trades_YYYY-MM-DD.parquet`, matching the schema above. The `bid`, `ask` and `side` columns come from matching each trade to the prevailing quote; this repo does not include that enrichment step.
+
+Put the files in `data/`, or symlink them from another directory:
 
 ```bash
-./download_data.sh
-```
-
-This downloads 513 daily parquet files (2.3 GB) and extracts them into `data/`.
-
-Alternatively, if you have the parquet files locally:
-
-```bash
-ln -s /path/to/trades_parquets/*.parquet data/
+./setup_data.sh /path/to/parquets
 ```
 
 ### 3. Run notebooks

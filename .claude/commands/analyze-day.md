@@ -25,7 +25,7 @@ result = processor.process(trade_date)
 
 if result is None:
     print(f"No data for {trade_date}. Check that data/trades_{trade_date}.parquet exists.")
-    print("Run ./download_data.sh to download the dataset.")
+    print("Add your own parquet files to data/ (see README).")
     sys.exit(1)
 
 df = result.df

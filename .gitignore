@@ -1,4 +1,4 @@
-# Data (too large for git, use setup_data.sh)
+# Data (not distributed; see README)
 data/*.parquet
 
 # Python
